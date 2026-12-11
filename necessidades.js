@@ -1,61 +1,59 @@
-const necessidades = {
+export const necessidades = {
     fome: 50,
     energia: 15,
     felicidade: 50,
     tedio: 50
 };
 
-
-
-
-
-
-
-function alimentarpet() {
+export function alimentarpet() {
     necessidades.fome = Math.min(100, necessidades.fome + 25)
     necessidades.energia = Math.min(100, necessidades.energia + 3)
     necessidades.felicidade = Math.min(100, necessidades.felicidade + 3)
     necessidades.tedio = Math.max(0, necessidades.tedio - 5)
-return {
-    mensagem: 'pet comeu',
-    fome: necessidades.fome,
-    energia: necessidades.energia,
-    felicidade: necessidades.felicidade,
-    tedio: necessidades.tedio
-};
+    return {
+        mensagem: 'pet comeu',
+        fome: necessidades.fome,
+        energia: necessidades.energia,
+        felicidade: necessidades.felicidade,
+        tedio: necessidades.tedio
+    };
 }
 
 
 
 
-function dormirpet() {
-    fome = Math.max(0, fome - 10)
-necessidades.energia = Math.min(100, necessidades.energia + 20);
-    felicidade = Math.max(0, felicidade - 10)
-    tedio = Math.min(100, tedio + 10)
-    return { mensagem: 'pet dormiu ', fome, energia, felicidade, tedio };
+export function dormirpet() {
+    necessidades.fome = Math.max(0, necessidades.fome - 10);
+    necessidades.energia = Math.min(100, necessidades.energia + 20);
+    necessidades.felicidade = Math.max(0, necessidades.felicidade - 10)
+    necessidades.tedio = Math.min(100, necessidades.tedio + 10)
+    return {
+        mensagem: 'pet dormiu',
+        fome: necessidades.fome,
+        energia: necessidades.energia,
+        felicidade: necessidades.felicidade,
+        tedio: necessidades.tedio
+    };
 }
 
 
 
-function brincarpet() {
-    if (energia < 20) {
-        return { mensagem: "estou cansado", energia };
-    } else if (fome < 20) {
-        return { mensagem: "estou com fome", fome }
+export function brincarpet() {
+    if (necessidades.energia < 20) {
+        return { mensagem: "estou cansado", energia: necessidades.energia };
+    } else if (necessidades.fome < 20) {
+        return { mensagem: "estou com fome", fome: necessidades.fome }
     } else {
-        fome = Math.max(0, fome - 10)
-        energia = Math.max(0, energia - 15)
-        felicidade = Math.min(100, felicidade + 15)
-        tedio = Math.max(0, tedio - 15)
-        return { mensagem: "pet brincou ", felicidade, energia, fome, tedio }
+        necessidades.fome = Math.max(0, necessidades.fome - 10)
+        necessidades.energia = Math.max(0, necessidades.energia - 15)
+        necessidades.felicidade = Math.min(100, necessidades.felicidade + 15)
+        necessidades.tedio = Math.max(0, necessidades.tedio - 15)
+        return {
+            mensagem: "pet brincou ",
+            felicidade: necessidades.felicidade,
+            energia: necessidades.energia,
+            fome: necessidades.fome,
+            tedio: necessidades.tedio
+        }
     }
 }
-
-module.exports = {
-    alimentarpet,
-    dormirpet,
-    brincarpet,
-    fome,
-    energia
-};

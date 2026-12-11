@@ -1,24 +1,19 @@
-
-let sociabilidade = 50;
-let teimosia = 50;
-let curiosidade = 50;
-
-
-
+export const personalidade = {
+sociabilidade:50 ,
+ teimosia: 50,
+ curiosidade: 50
+};
 
 
 
+export function interagir() {
 
+    if (Math.floor(Math.random() * 100) + 1 <= personalidade.sociabilidade / 2) {
 
-
-function interagir() {
-
-    if (Math.floor(Math.random() * 100) + 1 <= sociabilidade / 2) {
-
-        return {mensagem:'ignoradooooooooooooo' };
+        return {mensagem:'ignorado' };
     } else {
 
-        sociabilidade = Math.min(100, sociabilidade + 4);
+        personalidade.sociabilidade = Math.min(100, personalidade.sociabilidade + 4);
         return {mensagem:'interagido'}
     }
 
