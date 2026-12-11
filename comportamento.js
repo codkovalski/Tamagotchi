@@ -5,6 +5,14 @@ import {
     brincarpet
 } from './necessidades.js';
 
+const esperando = [
+    "borboleta",
+    "ler",
+    "cochilar",
+    "cantarolar",
+    "observar"
+];
+
 
 
 
@@ -24,21 +32,14 @@ function decidiracao() {
 }
 
 
-const esperando = [
-    "borboleta",
-    "ler",
-    "cochilar",
-    "cantarolar",
-    "observar"
-];
-
-
-
-
-
-
 function esperar() {
     let abacaxi = Math.floor(Math.random() * esperando.length)
+
+    necessidades.fome = Math.max(0, necessidades.fome - 2)
+    necessidades.energia = Math.max(0, necessidades.energia - 3)
+
+    necessidades.felicidade = Math.min(100, Math.max(0, necessidades.felicidade + Math.floor(Math.random() * 21) - 10))
+    necessidades.tedio = Math.min(100, Math.max(0, necessidades.tedio + Math.floor(Math.random() * 11) - 5))
 
     return esperando[abacaxi]
 }
@@ -48,3 +49,4 @@ function esperar() {
 for (let i = 0; i < 100; i++) {
     console.log("Repetição:", i, decidiracao());
 }
+
